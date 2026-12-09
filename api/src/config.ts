@@ -21,6 +21,8 @@ export interface Config {
   cg: CgConfig;
   serverKeypairPath: string;
   publicUrl: string;
+  /** The website, for links in the RSS feed. */
+  siteUrl?: string;
   jobs: boolean;
   chainEveryMs: number;
   cgEveryMs: number;
@@ -55,6 +57,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     cg: cgConfig(env),
     serverKeypairPath: env.SERVER_KEYPAIR_PATH || "",
     publicUrl: env.PUBLIC_URL || `http://127.0.0.1:${port}`,
+    siteUrl: env.SITE_URL || undefined,
     jobs: env.STOCKTAKE_JOBS !== "off",
     chainEveryMs: num(env.CHAIN_EVERY_MS, 3_600_000),
     cgEveryMs: num(env.CG_EVERY_MS, 86_400_000),

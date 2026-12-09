@@ -20,6 +20,7 @@ const svc = createService(db);
 
 const app = createApp(svc, {
   publicUrl: cfg.publicUrl,
+  siteUrl: cfg.siteUrl,
   healthExtra: () => ({ rpc: redactUrl(cfg.rpcUrl), coingeckoTier: cfg.cg.tier, coingeckoCalls: cg.callCount(), jobs: cfg.jobs }),
 });
 

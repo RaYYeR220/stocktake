@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { parseEntity, parseHoldingChart, parseOnchainToken, parseTransactions } from "../src/cg/parse.ts";
 import { openDb } from "../src/db/db.ts";
 import { detectLstSupplyChanges } from "../src/events.ts";
-import { createApp } from "../src/http.ts";
+import { createApp, eventsRss } from "../src/http.ts";
 import { createService } from "../src/service.ts";
 import { flattenSnapshot } from "../src/snapshot.ts";
 import { company, fixture, forwardSnapshot, stkeSnapshot } from "./helpers.ts";

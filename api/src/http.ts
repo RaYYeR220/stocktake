@@ -5,10 +5,11 @@ import type { Service } from "./service.ts";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-export function eventsRss(events: StEvent[], baseUrl: string): string {
+/** Items link to the site's company page when `siteUrl` is set, otherwise to the API. */
+export function eventsRss(events: StEvent[], baseUrl: string, siteUrl?: string): string {
   const items = events
     .map((e) => {
-      const link = `${baseUrl}/v1/company/${e.companyId}#event-${e.id}`;
+      const link = siteUrl ? `${siteUrl}/c/${e.companyId}#event-${e.id}` : `${baseUrl}/v1/company/${e.companyId}#event-${e.id}`;
       const accounts = e.accounts.map((a) => `${a.role}: ${a.url}`).join("\n");
       return [
         "<item>",
@@ -25,7 +26,7 @@ export function eventsRss(events: StEvent[], baseUrl: string): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
 <title>Stocktake: onchain alerts on SOL treasury companies</title>
-<link>${esc(baseUrl)}</link>
+<link>${esc(siteUrl ?? baseUrl)}</link>
 <description>Stake deactivations, LST supply moves, new stake accounts and Kamino health at company-linked Solana accounts.</description>
 ${items}
 </channel></rss>`;
@@ -36,7 +37,7 @@ function intParam(v: string | undefined, fallback: number, max: number): number 
   return Number.isFinite(n) && n > 0 ? Math.min(Math.floor(n), max) : fallback;
 }
 
-export function createApp(svc: Service, opts: { publicUrl: string; healthExtra?: () => Record<string, unknown> }) {
+export function createApp(svc: Service, opts: { publicUrl: string; siteUrl?: string; healthExtra?: () => Record<string, unknown> }) {
   const app = new Hono();
   app.use("/v1/*", cors({ origin: "*", allowMethods: ["GET"] }));
 
@@ -61,7 +62,7 @@ export function createApp(svc: Service, opts: { publicUrl: string; healthExtra?:
   });
   app.get("/v1/events.rss", (c) => {
     const company = c.req.query("company") || undefined;
-    const xml = eventsRss(svc.events({ companyId: company, limit: 50 }), opts.publicUrl);
+    const xml = eventsRss(svc.events({ companyId: company, limit: 50 }), opts.publicUrl, opts.siteUrl);
     return c.body(xml, 200, { "content-type": "application/rss+xml; charset=utf-8" });
   });
   app.get("/v1/corrections", (c) => c.json(svc.corrections()));
