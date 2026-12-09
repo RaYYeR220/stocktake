@@ -53,6 +53,8 @@ export interface LiquidStakingToken {
   treasuryShare: "whole" | "unknown_share";
   source: Source;
   note?: string;
+  /** Known limits of the reconstructed supply history. */
+  historyNote?: string;
 }
 
 export interface WithdrawAuthority {
@@ -204,6 +206,10 @@ const forward: Company = {
         asOf: "2026-11-09",
       },
       note: "Sanctum single-validator pool staking to Forward's validator. Pool open to outside holders, but Forward reported ~all of the supply as its own on Nov 9.",
+      historyNote:
+        "From Nov 13 2026 on, the reconstructed supply matches independent reads (about 3.72M fwdSOL / 3.94M SOL staked on Nov 26, 922,610 on Dec 8). " +
+        "Before that it does not reconcile with Forward's 10-Q, which reports 3,754,000 fwdSOL pledged as collateral on Aug 3 2026 against about 1.66M reconstructed: " +
+        "a burn that bypassed the pool's manager fee account (for example a direct token burn) would be missing from the index. Treat pre-November levels as unverified.",
     },
   ],
   withdrawAuthorities: [

@@ -178,14 +178,15 @@ export function detectLstSupplyChanges(company: Company, mint: string, series: S
     if (Math.abs(change) < THRESHOLDS.lstSupplyChange) continue;
     last = { t, supply: cur.supply, at: cur.at };
     const up = change > 0;
-    const hours = Math.max(1, Math.round((t - refT) / 3_600_000));
+    const span = t - refT;
+    const windowLabel = span < 3_600_000 ? `${Math.max(1, Math.round(span / 60_000))} min` : `${Math.round(span / 3_600_000)} h`;
     const b = base(company, "lst_supply_change", cur.at, lst.confidence, [lst.source]);
     events.push({
       id: eventId("lst_supply_change", mint, cur.at, up ? "up" : "down"),
       ...b,
       epoch: null,
       sentence:
-        `${lst.symbol} supply ${up ? "rose" : "fell"} ${fmtPct(Math.abs(change))} in ${hours} h ` +
+        `${lst.symbol} supply ${up ? "rose" : "fell"} ${fmtPct(Math.abs(change))} in ${windowLabel} ` +
         `(${Math.round(refSupply).toLocaleString("en-US")} → ${Math.round(cur.supply).toLocaleString("en-US")}): ` +
         `SOL ${up ? "entered" : "left"} ${possessive(company.shortName)} ${lst.confidence === "branded" ? "company-branded stake pool" : `stake pool (${CONFIDENCE_LABEL[lst.confidence]})`} ${lst.symbol}` +
         `${lst.treasuryShare === "unknown_share" ? " (pool open to outside holders)" : ""}.${filingClause(b.nextFiling)}`,
