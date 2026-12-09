@@ -18,4 +18,18 @@ pnpm test && pnpm typecheck
 
 Optional env: `CG_API_KEY` (CoinGecko Pro) or `CG_DEMO_KEY`, `PORT`, `DB_PATH`, `SERVER_KEYPAIR_PATH` (daily memo commitment).
 
+## Web
+
+The site in `web/` (Next.js) reads the API above. Live: https://getstocktake.vercel.app
+
+```
+cd web
+pnpm install
+pnpm dev                                        # http://localhost:3000, reads the public API
+NEXT_PUBLIC_API_URL=http://127.0.0.1:8081 pnpm dev   # or point it at a local API
+pnpm build && pnpm start                        # production build
+```
+
+Pages regenerate every 60 seconds from the API. `pnpm snapshot` (also run before every build) saves the API's responses to `web/src/snapshot/data.json`; when the API does not answer, pages render that snapshot and say how old it is.
+
 More documentation to come.
