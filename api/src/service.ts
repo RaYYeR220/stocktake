@@ -57,7 +57,10 @@ export function createService(db: Db, companies: readonly Company[] = COMPANIES,
       const then = closes[0]?.supply;
       if (then === undefined) return null;
       sol += then * live.pool.rate;
-      parts.push(`${l.symbol} supply at end of ${f.asOf} from mint/burn history (${Math.round(then).toLocaleString("en-US")}), valued at today's pool rate`);
+      parts.push(
+        `${l.symbol} supply at end of ${f.asOf} from mint/burn history (${Math.round(then).toLocaleString("en-US")}), valued at today's pool rate` +
+          (l.historyNote ? "; this part of the history is not fully verified (see the LST history note)" : ""),
+      );
     }
     return parts.length ? { sol, basis: parts.join("; ") } : null;
   }
