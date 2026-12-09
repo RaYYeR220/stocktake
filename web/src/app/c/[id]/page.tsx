@@ -266,9 +266,36 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
             )}
           </div>
           {!origin.live ? <p className="stale-banner">The live API did not answer. This page shows the snapshot of {utc(origin.readAt)}.</p> : null}
+        </header>
 
-          <div className="figs enter d2">
-            <div>
+        {model ? (
+          <figure className="figc" id="moves-object">
+            <OutAndBack model={model} variant="figure" idPrefix={`c-${d.company.id}`} />
+          </figure>
+        ) : (
+          <div className="bigsq">
+            <AreaSquare pad={false} size={220} reported={rep?.sol ?? null} verified={v.verified} upper={v.upper} conf={v.fillConf} reportedOnly={!watched} title={`Reported ${rep ? fmt(rep.sol) : "nothing"} SOL as an outline; verifiable ${fmt(v.verified ?? 0)} SOL as the fill`} />
+            <div className="why">
+              <p>
+                The outline is what {shortName} reported: <b>{rep ? `${fmt(rep.sol)} SOL` : "nothing published"}</b>.
+              </p>
+              <p>
+                {watched
+                  ? rec.observed.verifiableSol > 0
+                    ? `The fill is ${fmt(rec.observed.verifiableSol)} SOL at accounts it published or branded.`
+                    : `There is no fill: ${v.zeroWhy}.`
+                  : "There is no fill: it has published no onchain accounts, so only its filings and CoinGecko can be read."}
+              </p>
+              {watched && rec.observed.upperBoundSol > 0 ? <p>The dotted square is the upper bound, {fmt(rec.observed.upperBoundSol)} SOL: {v.upperWhy}.</p> : null}
+            </div>
+          </div>
+        )}
+
+
+        <div>
+
+          <div className={`figs${model ? "" : " nosq"}`}>
+            <div className="fsq">
               <AreaSquare size={68} reported={rep?.sol ?? null} verified={v.verified} upper={v.upper} conf={v.fillConf} reportedOnly={!watched} title={`Area-true square: reported ${rep ? fmt(rep.sol) : "nothing"}, verifiable ${fmt(v.verified ?? 0)}, upper bound ${fmt(v.upper ?? 0)}`} />
             </div>
             <div className="f">
@@ -317,30 +344,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
               </p>
             ) : null}
           </div>
-        </header>
-
-        {model ? (
-          <figure className="figc" id="moves-object">
-            <OutAndBack model={model} variant="figure" idPrefix={`c-${d.company.id}`} />
-          </figure>
-        ) : (
-          <div className="bigsq">
-            <AreaSquare size={220} reported={rep?.sol ?? null} verified={v.verified} upper={v.upper} conf={v.fillConf} reportedOnly={!watched} title={`Reported ${rep ? fmt(rep.sol) : "nothing"} SOL as an outline; verifiable ${fmt(v.verified ?? 0)} SOL as the fill`} />
-            <div className="why">
-              <p>
-                The outline is what {shortName} reported: <b>{rep ? `${fmt(rep.sol)} SOL` : "nothing published"}</b>.
-              </p>
-              <p>
-                {watched
-                  ? rec.observed.verifiableSol > 0
-                    ? `The fill is ${fmt(rec.observed.verifiableSol)} SOL at accounts it published or branded.`
-                    : `There is no fill: ${v.zeroWhy}.`
-                  : "There is no fill: it has published no onchain accounts, so only its filings and CoinGecko can be read."}
-              </p>
-              {watched && rec.observed.upperBoundSol > 0 ? <p>The dotted square is the upper bound, {fmt(rec.observed.upperBoundSol)} SOL: {v.upperWhy}.</p> : null}
-            </div>
-          </div>
-        )}
+        </div>
 
         {wholeLst && wholeLive?.pool ? (
           <section className="csec" aria-labelledby="chart-h">

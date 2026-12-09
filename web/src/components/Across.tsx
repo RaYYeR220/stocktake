@@ -13,7 +13,7 @@ function Row({ v }: { v: CompanyView }) {
   return (
     <div className={`row${ro ? " ro" : ""}`}>
       <div className="sq">
-        <AreaSquare size={36} reported={r.reportedSol} verified={v.verified} upper={v.upper} conf={v.fillConf} reportedOnly={ro} />
+        <AreaSquare size={40} reported={r.reportedSol} verified={v.verified} upper={v.upper} conf={v.fillConf} reportedOnly={ro} />
       </div>
       <div className="nm">
         <Link href={href}>{r.name}</Link>

@@ -31,7 +31,7 @@ function placement(variant: Variant, getTop: () => number) {
     }
     const top = getTop();
     // room under the disc: readout (ro1 + two lines + statement), scrubber, proof bar
-    const R = Math.max(92, Math.min(160, (H - top - 30 - 24 - 140 - 46) / 2));
+    const R = Math.max(92, Math.min(160, (H - top - 30 - 22 - 152 - 46) / 2));
     return { orient: "h", cx: W / 2, cy: top + 30 + R, R, drop: 0.1 };
   };
 }
@@ -191,6 +191,7 @@ export default function OutAndBack({
           <span>{supplyText}</span>
           <i aria-hidden="true">·</i>
           <span>{m.filing}</span>
+          {m.confidence && m.kind !== "statement" ? <span className="lvl">{CONF_WORD[m.confidence]}</span> : null}
         </p>
         <p className="ro2">
           <span>{m.sentence}</span>
@@ -203,7 +204,6 @@ export default function OutAndBack({
               </a>
             </>
           ) : null}
-          {m.confidence && m.kind !== "statement" ? <span className="lvl">{CONF_WORD[m.confidence]}</span> : null}
         </p>
         <p className={`ro3${st.statement ? " on" : ""}`}>
           <span className="stmt-k">Company statement</span>

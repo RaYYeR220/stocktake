@@ -27,7 +27,9 @@ export function AreaSquare({
   conf = "branded",
   reportedOnly = false,
   title,
+  pad = true,
 }: {
+  pad?: boolean;
   size?: number;
   reported: number | null;
   verified: number | null;
@@ -37,7 +39,8 @@ export function AreaSquare({
   title?: string;
 }) {
   const S = size;
-  const m = Math.round(S * 0.42);
+  // leave room above and to the right only when the upper bound spills past the outline
+  const m = pad || ((upper ?? 0) > (reported ?? 0) && !reportedOnly) ? Math.round(S * 0.42) : 2;
   const W = S + m;
   const y0 = m; // the outline sits bottom-left, leaving room to spill up and right
   const rep = reported ?? 0;

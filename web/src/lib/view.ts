@@ -32,7 +32,7 @@ export function companyView(row: CompanyRow, detail: CompanyDetail | null): Comp
   if (watched && verified === 0 && detail) {
     const openPool = detail.sources.lsts.find((l) => l.treasuryShare === "unknown_share");
     const unpublished = detail.company.notes.find((n) => /not published|not self-custody|third-party stake/i.test(n));
-    if (openPool) zeroWhy = `its branded ${openPool.symbol} pool is open to outside holders, and the company's share is not published`;
+    if (openPool) zeroWhy = `${openPool.symbol} pool open to outside holders; company share not published`;
     else if (unpublished) zeroWhy = unpublished.replace(/\.$/, "").replace(/^Treasury sits/, "treasury sits");
     else zeroWhy = rec?.sentences[1]?.replace(/\.$/, "") ?? "no company-published account holds treasury only";
   }
@@ -82,6 +82,6 @@ export function eventLinks(e: StEvent) {
   const others = e.accounts.filter((a) => a.role !== "transaction" && !/mint|vote account/.test(a.role)).slice(0, 2);
   return [
     ...(tx ? [{ href: tx.url, label: "Transaction on Solscan" }] : []),
-    ...others.map((a) => ({ href: a.url, label: `${a.role[0].toUpperCase()}${a.role.slice(1)} ${short(a.address)}` })),
+    ...others.map((a) => ({ href: a.url, label: `${a.role} ${short(a.address)}` })),
   ];
 }
