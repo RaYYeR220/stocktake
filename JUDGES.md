@@ -1,6 +1,6 @@
 # Reviewing Stocktake in five minutes
 
-Everything runs against live data. No account, wallet or key needed.
+Everything runs against live data. No account, wallet or key needed. The 2:47 demo video: https://youtu.be/FRRuACgjrWA
 
 ## 1. The story on the home page (1 minute)
 
