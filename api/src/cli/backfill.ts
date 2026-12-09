@@ -19,7 +19,7 @@ const log = (s: string) => console.log(`${new Date().toISOString()} ${s}`);
 
 const lsts = COMPANIES.flatMap((c) => c.lsts).filter((l) => l.managerFeeAccount && (wanted.length === 0 || wanted.includes(l.symbol.toLowerCase())));
 for (const l of lsts) {
-  const r = await backfillLst({ rpc, db, mint: l.mint, decimals: l.decimals, feeAccount: l.managerFeeAccount!, sinceMs, log, batchSize: 10, pauseMs: 1200 });
+  const r = await backfillLst({ rpc, db, mint: l.mint, decimals: l.decimals, feeAccount: l.managerFeeAccount!, sinceMs, log, batchSize: Number(process.env.BACKFILL_BATCH) || 10, pauseMs: Number(process.env.BACKFILL_PAUSE_MS) || 1200 });
   log(`${l.symbol}: listed ${r.listed}, fetched ${r.fetched}, supply changes ${r.changes}, anchor ${r.anchor.supplyRaw} @ slot ${r.anchor.slot}`);
   const anchor = db.supplyAnchor(l.mint);
   if (!anchor) continue;
