@@ -238,7 +238,7 @@ const forward: Company = {
       collateralSol: EREBOR_COLLATERAL_SOL,
       collateralBasis: "computed",
       collateralComputation:
-        "Not disclosed. Assumes collateral was posted at exactly the 65% initial LTV at SOL's Nov 16 2026 CoinGecko price of $72.709: $50,000,000 / 0.65 / $72.709 = 1,057,960 SOL. More collateral means lower trigger prices.",
+        `Not disclosed. Assumes collateral was posted at exactly the 65% initial LTV at SOL's Nov 16 2026 CoinGecko price of $${SOL_USD_2026_11_16.toFixed(3)}: $50,000,000 / 0.65 / $${SOL_USD_2026_11_16.toFixed(3)} = ${Math.round(EREBOR_COLLATERAL_SOL).toLocaleString("en-US")} SOL. More collateral means lower trigger prices.`,
       triggers: [
         { kind: "margin_call", level: "soft", collateralRatio: 1 / 0.75, threshold: "LTV reaches 75% (cure within 1 business day)" },
         { kind: "urgent_margin_call", level: "soft", collateralRatio: 1 / 0.8, threshold: "LTV reaches 80% (cure within 12 hours)" },
