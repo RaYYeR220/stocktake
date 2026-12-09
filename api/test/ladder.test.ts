@@ -15,6 +15,8 @@ describe("trigger prices from filings", () => {
     expect(legs.map((l) => +l.triggerPriceUsd.toFixed(2))).toEqual([50.75, 39.67]);
     expect(legs.every((l) => l.level === "soft" && l.sol === 4_114_000 && l.confidence === "published")).toBe(true);
     expect(legs[0]!.computation).toBe("$120,000,000 x 174.0% / 4,114,000 SOL = $50.75");
+    expect(legs[0]!.assumptionBased).toBe(true);
+    expect(legs[0]!.assumptions.join(" ")).toMatch(/first \$40M/);
   });
 
   it("Erebor: computed collateral, so the legs are inferred", () => {

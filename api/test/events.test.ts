@@ -160,6 +160,29 @@ describe("detectKaminoNearLiquidation", () => {
   });
 });
 
+describe("detectLstSupplyChanges on fwdSOL's Dec 4-8 moves", () => {
+  const mint = fwd.lsts[0]!.mint;
+  // Daily closes and the three large transactions from the backfilled history.
+  const series = [
+    { at: "2026-12-03T22:00:00Z", supply: 3_669_737 },
+    { at: "2026-12-04T22:37:19Z", supply: 1_548_556, signature: "burn1" },
+    { at: "2026-12-05T00:32:12Z", supply: 925_389, signature: "burn2" },
+    { at: "2026-12-05T23:00:00Z", supply: 922_633 },
+    { at: "2026-12-06T12:00:00Z", supply: 922_620 },
+    { at: "2026-12-08T22:04:02Z", supply: 2_722_614, signature: "mint1" },
+    { at: "2026-12-09T00:30:00Z", supply: 2_722_610 },
+  ];
+  const ev = detectLstSupplyChanges(fwd, mint, series);
+
+  it("reports each large move once, at the transaction that made it", () => {
+    expect(ev.map((e) => e.at)).toEqual(["2026-12-04T22:37:19Z", "2026-12-05T00:32:12Z", "2026-12-08T22:04:02Z"]);
+    expect(ev[0]!.sentence).toMatch(/^fwdSOL supply fell 57\.8% in 24 h \(3,669,737 → 1,548,556\)/);
+    expect(ev[1]!.sentence).toMatch(/^fwdSOL supply fell 40\.2% in 2 h \(1,548,556 → 925,389\)/);
+    expect(ev[2]!.sentence).toMatch(/^fwdSOL supply rose 195\.1% in 24 h \(922,620 → 2,722,614\)/);
+    all.push(...ev);
+  });
+});
+
 describe("wording rule", () => {
   it("never says a company sold", () => {
     expect(all.length).toBeGreaterThanOrEqual(6);

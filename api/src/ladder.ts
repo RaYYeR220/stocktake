@@ -16,6 +16,8 @@ export interface LadderLeg {
   source: Source;
   computation: string;
   assumptions: string[];
+  /** True when the price rests on an assumption rather than disclosed inputs alone. */
+  assumptionBased: boolean;
 }
 
 export interface Undisclosed {
@@ -40,6 +42,7 @@ export function triggerPrice(principalUsd: number, collateralRatio: number, coll
 
 export function legsFromLoan(companyId: string, loan: Loan): LadderLeg[] {
   if (loan.principalUsd === null || loan.collateralSol === null || loan.collateralSol <= 0) return [];
+  const assumptions = [...(loan.collateralComputation && loan.collateralBasis === "computed" ? [loan.collateralComputation] : []), ...loan.notes.filter((n) => /assum|stale/i.test(n))];
   return loan.triggers.map((t) => {
     const price = triggerPrice(loan.principalUsd!, t.collateralRatio, loan.collateralSol!);
     return {
@@ -55,7 +58,8 @@ export function legsFromLoan(companyId: string, loan: Loan): LadderLeg[] {
       confidence: loan.collateralBasis === "computed" ? "inferred" : "published",
       source: loan.source,
       computation: `${usd(loan.principalUsd!)} x ${(t.collateralRatio * 100).toFixed(1)}% / ${Math.round(loan.collateralSol!).toLocaleString("en-US")} SOL = $${price.toFixed(2)}`,
-      assumptions: [...(loan.collateralComputation ? [loan.collateralComputation] : []), ...loan.notes.filter((n) => /assum|stale/i.test(n))],
+      assumptions,
+      assumptionBased: assumptions.length > 0,
     };
   });
 }
@@ -75,6 +79,7 @@ export function legFromKamino(companyId: string, h: ObligationHealth, confidence
     source,
     computation: `debt ${usd(h.debtValueUsd)} / (${Math.round(h.collateralSol).toLocaleString("en-US")} SOL x ${(h.liquidationLtv * 100).toFixed(1)}%) = $${h.liquidationPriceUsd.toFixed(2)}`,
     assumptions: h.notes,
+    assumptionBased: false,
   };
 }
 
