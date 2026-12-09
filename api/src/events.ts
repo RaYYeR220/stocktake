@@ -154,15 +154,15 @@ export interface SupplyPoint {
 
 /**
  * Scans a supply series for moves of at least the threshold within a 24 h
- * window. Fires once per crossing: at the first point whose 24 h change
- * reaches the threshold after a point where it did not.
+ * window. Fires at the first point whose 24 h change reaches the threshold,
+ * then stays quiet for 24 h unless the direction flips.
  */
 export function detectLstSupplyChanges(company: Company, mint: string, series: SupplyPoint[]): StEvent[] {
   const lst = company.lsts.find((l) => l.mint === mint);
   if (!lst || series.length < 2) return [];
   const pts = [...series].sort((a, b) => a.at.localeCompare(b.at));
   const events: StEvent[] = [];
-  let wasOver = false;
+  let last: { up: boolean; t: number } | null = null;
   let j = 0;
   for (let i = 1; i < pts.length; i++) {
     const t = Date.parse(pts[i]!.at);
@@ -172,8 +172,9 @@ export function detectLstSupplyChanges(company: Company, mint: string, series: S
     const cur = pts[i]!;
     const change = ref.supply > 0 ? (cur.supply - ref.supply) / ref.supply : 0;
     const over = Math.abs(change) >= THRESHOLDS.lstSupplyChange;
-    if (over && !wasOver) {
-      const up = change > 0;
+    const up = change > 0;
+    if (over && !(last && last.up === up && t - last.t < THRESHOLDS.lstWindowMs)) {
+      last = { up, t };
       const b = base(company, "lst_supply_change", cur.at, lst.confidence, [lst.source]);
       // The reference is the supply as of t - 24 h when the series reaches back that far.
       const hours = Date.parse(ref.at) <= t - THRESHOLDS.lstWindowMs ? 24 : Math.max(1, Math.round((t - Date.parse(ref.at)) / 3_600_000));
@@ -194,7 +195,6 @@ export function detectLstSupplyChanges(company: Company, mint: string, series: S
         ],
       });
     }
-    wasOver = over;
   }
   return events;
 }
