@@ -55,7 +55,10 @@ export function createRecorder(d: RecorderDeps) {
           const anchor = d.db.supplyAnchor(l.mint);
           if (!anchor) {
             // Full history is a one-off job (pnpm backfill); the hourly job only extends it.
-            d.log(`lst history ${l.symbol}: not backfilled yet (run pnpm backfill ${l.symbol})`);
+            d.log(`lst history ${l.symbol}: not backfilled yet (run pnpm backfill ${l.symbol}); using hourly snapshots`);
+            const since = new Date(now() - 2 * 86_400_000).toISOString();
+            const series = d.db.metricSeries(c.id, "lst_supply", l.mint, since).map((p) => ({ at: p.at, supply: p.value }));
+            found.push(...detectLstSupplyChanges(c, l.mint, series));
             continue;
           }
           try {
