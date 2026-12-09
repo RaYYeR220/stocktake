@@ -480,6 +480,12 @@ kbd { font: inherit; padding: 0 5px; border: 1px solid var(--hair2); border-radi
   .row .c-pct { grid-column: 3; }
   .row .c-conf, .row .c-nf { display: none; }
   .row .lbl-m { display: block; font-size: 12px; color: var(--muted); }
+  /* Phones: the upper bound and source lines live on the company page; reported-only companies collapse to name + figure. */
+  .row .c-ub { display: none; }
+  .row .c-pct { grid-column: 3; }
+  .row .c-rep .sm ~ .sm { display: none; }
+  .row.ro { padding: 14px 0; }
+  .row.ro .c-ver, .row.ro .c-pct { display: none; }
   .events, .two, .steps, .corr, .undis { grid-template-columns: 1fr; }
   .evt { grid-template-columns: 1fr; gap: 10px; }
   .steps li { margin-top: 18px; }
