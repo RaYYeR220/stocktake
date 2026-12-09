@@ -52,9 +52,14 @@ export function createRecorder(d: RecorderDeps) {
       for (const c of d.companies) {
         for (const l of c.lsts) {
           if (!l.managerFeeAccount) continue;
+          const anchor = d.db.supplyAnchor(l.mint);
+          if (!anchor) {
+            // Full history is a one-off job (pnpm backfill); the hourly job only extends it.
+            d.log(`lst history ${l.symbol}: not backfilled yet (run pnpm backfill ${l.symbol})`);
+            continue;
+          }
           try {
-            const since = d.db.supplyAnchor(l.mint)?.sinceMs ?? BACKFILL_SINCE;
-            await backfillLst({ rpc: d.rpc, db: d.db, mint: l.mint, decimals: l.decimals, feeAccount: l.managerFeeAccount, sinceMs: since, log: d.log });
+            await backfillLst({ rpc: d.rpc, db: d.db, mint: l.mint, decimals: l.decimals, feeAccount: l.managerFeeAccount, sinceMs: anchor.sinceMs, log: d.log });
             found.push(...detectLstSupplyChanges(c, l.mint, lstSeries(d.db, l.mint, l.decimals)));
           } catch (e) {
             d.log(`lst history ${l.symbol}: ${(e as Error).message}`);

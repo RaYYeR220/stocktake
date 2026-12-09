@@ -142,6 +142,9 @@ export async function backfillLst(o: BackfillOptions): Promise<{ listed: number;
   const supply = await o.rpc.call<{ context: { slot: number }; value: { amount: string } }>("getTokenSupply", [o.mint, { commitment: "confirmed" }]);
   const anchor = { supplyRaw: supply.value.amount, slot: supply.context.slot };
   const known = o.db.knownSupplySignatures(o.mint);
+  // A stored anchor marks a run that completed: everything at or before its slot is already in place.
+  const prior = o.db.supplyAnchor(o.mint);
+  const stopSlot = prior && prior.sinceMs <= o.sinceMs ? prior.slot : -1;
   const todo: Array<{ signature: string; slot: number; blockTime: number | null; err: unknown; ord: number }> = [];
   let before: string | undefined;
   let listed = 0;
@@ -154,7 +157,7 @@ export async function backfillLst(o: BackfillOptions): Promise<{ listed: number;
       listed++;
       // Listing is newest first; a decreasing ord keeps same-slot order when sorted ascending.
       ord--;
-      if (s.blockTime !== null && s.blockTime * 1000 < o.sinceMs) {
+      if ((s.blockTime !== null && s.blockTime * 1000 < o.sinceMs) || s.slot <= stopSlot) {
         reachedStart = true;
         break;
       }

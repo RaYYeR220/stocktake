@@ -116,7 +116,7 @@ describe("detectLstSupplyChanges", () => {
     all.push(...ev);
     expect(ev).toHaveLength(1);
     expect(ev[0]!.at).toBe("2026-12-08T22:04:00Z");
-    expect(ev[0]!.sentence).toMatch(/^fwdSOL supply rose 194\.\d% in 24 h \(925,000 → 2,722,610\): SOL entered Forward's company-branded LST or validator pool fwdSOL\./);
+    expect(ev[0]!.sentence).toMatch(/^fwdSOL supply rose 194\.\d% in 24 h \(925,000 → 2,722,610\): SOL entered Forward's company-branded stake pool fwdSOL\./);
     expect(ev[0]!.accounts.some((a) => a.url === "https://solscan.io/tx/5sig")).toBe(true);
   });
 

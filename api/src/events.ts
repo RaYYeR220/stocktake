@@ -185,7 +185,7 @@ export function detectLstSupplyChanges(company: Company, mint: string, series: S
         sentence:
           `${lst.symbol} supply ${up ? "rose" : "fell"} ${fmtPct(Math.abs(change))} in ${hours} h ` +
           `(${Math.round(ref.supply).toLocaleString("en-US")} → ${Math.round(cur.supply).toLocaleString("en-US")}): ` +
-          `SOL ${up ? "entered" : "left"} ${possessive(company.shortName)} ${CONFIDENCE_LABEL[lst.confidence]} pool ${lst.symbol}` +
+          `SOL ${up ? "entered" : "left"} ${possessive(company.shortName)} ${lst.confidence === "branded" ? "company-branded stake pool" : `stake pool (${CONFIDENCE_LABEL[lst.confidence]})`} ${lst.symbol}` +
           `${lst.treasuryShare === "unknown_share" ? " (pool open to outside holders)" : ""}.${filingClause(b.nextFiling)}`,
         amounts: { from: ref.supply, to: cur.supply, change: cur.supply - ref.supply, pct: change },
         accounts: [

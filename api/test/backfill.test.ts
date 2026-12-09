@@ -96,6 +96,7 @@ describe("backfillLst", () => {
     expect(db.supplyAnchor(FWD)).toMatchObject({ supplyRaw: 2722613860929761n, slot: 40 });
     const again = await backfillLst({ rpc, db, mint: FWD, decimals: 9, feeAccount: "fee", sinceMs, pauseMs: 0 });
     expect(again.fetched).toBe(0);
+    expect(again.listed).toBe(1); // stops at the stored anchor slot
     expect(getTx).toBe(2);
   });
 });
