@@ -111,6 +111,14 @@ describe("HTTP API", () => {
     expect(rss.body).toMatch(/<guid isPermaLink="false">stocktake-/);
   });
 
+  it("links RSS items to the site's company page when a site URL is set", () => {
+    const ev = { id: "abc", companyId: "forward", sentence: "fwdSOL supply fell. More.", at: "2026-12-05T00:32:00Z", kind: "lst_supply", confidenceLabel: "company-branded", accounts: [] };
+    const xml = eventsRss([ev as never], "https://api.example", "https://site.example");
+    expect(xml).toContain("<link>https://site.example/c/forward#event-abc</link>");
+    expect(xml).toContain("<link>https://site.example</link>");
+    expect(eventsRss([ev as never], "https://api.example")).toContain("<link>https://api.example/v1/company/forward#event-abc</link>");
+  });
+
   it("GET /v1/corrections", async () => {
     const r = await get("/v1/corrections");
     const ids = r.body.corrections.map((c: { companyId: string }) => c.companyId);
