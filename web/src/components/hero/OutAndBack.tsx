@@ -30,6 +30,11 @@ function placement(variant: Variant, getTop: () => number) {
       return { orient: "v", cx: W * 0.62, cy: R + 26, R, gd: R + 62, drop: 0.05, grain: 1.6, inf: [R + 40, R * 1.05] };
     }
     const top = getTop();
+    // the object sits in the flow under the chassis (reduced motion): centre it in its own box
+    if (top <= 0) {
+      const R = Math.min(150, (H - 70) / 2);
+      return { orient: "h", cx: W / 2, cy: H / 2, R, drop: 0.1 };
+    }
     // room under the disc: readout (ro1 + two lines + statement), scrubber, proof bar
     const R = Math.max(92, Math.min(160, (H - top - 30 - 22 - 152 - 46) / 2));
     return { orient: "h", cx: W / 2, cy: top + 30 + R, R, drop: 0.1 };

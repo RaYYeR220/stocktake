@@ -420,6 +420,16 @@ footer.foot a:hover { color: var(--ink); }
 }
 kbd { font: inherit; padding: 0 5px; border: 1px solid var(--hair2); border-radius: 6px; color: var(--ink2); }
 
+/* reduced motion on wide screens: the hero becomes a column so the list of real moves can follow the object */
+@media (min-width: 761px) {
+  .hero:has(.seq:not(.sr-only)) { height: auto; min-height: 0; max-height: none; display: flex; flex-direction: column; overflow: visible; }
+  .hero:has(.seq:not(.sr-only)) .chassis { order: 1; }
+  .hero:has(.seq:not(.sr-only)) .obj { order: 2; position: relative; inset: auto; height: 420px; margin-top: 16px; }
+  .hero:has(.seq:not(.sr-only)) .readout { order: 3; position: relative; top: auto !important; left: auto; transform: none; margin: 0 auto; }
+  .hero:has(.seq:not(.sr-only)) .seq { order: 4; width: 100%; }
+  .hero:has(.seq:not(.sr-only)) .proofbar { order: 5; position: relative; margin-top: 32px; }
+}
+
 /* ---------- mid widths ---------- */
 @media (max-width: 1180px) {
   .row { grid-template-columns: 48px minmax(140px, 1.3fr) 1fr 1fr 1fr 0.8fr; }
