@@ -223,7 +223,13 @@ export default function Waterline({ legs, live, names, liveAt }: { legs: LadderL
           </p>
           <p className="n num">{fmt(tot.total)}</p>
           <p className="r">
-            {fmt(tot.hard)} a lender may sell · {fmt(tot.soft)} in margin call, the company can still cure
+            {tot.hard > 0 && tot.soft > 0
+              ? `${fmt(tot.hard)} SOL past a hard trigger, where a lender may sell. ${fmt(tot.soft)} SOL in margin call, which the company can still cure.`
+              : tot.hard > 0
+                ? `All of it past a hard trigger, where a lender may sell.`
+                : tot.soft > 0
+                  ? `All of it in margin call, which the company can still cure. No hard trigger crossed yet.`
+                  : `No trigger crossed at this price.`}
             <br />
             {crossed ? (
               <span className="m">
