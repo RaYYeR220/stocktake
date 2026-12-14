@@ -4,6 +4,10 @@
 
 Live: **https://getstocktake.vercel.app** · Demo (2:47): https://youtu.be/FRRuACgjrWA · RSS: [events.rss](https://stocktake.34-179-213-203.sslip.io/v1/events.rss) · Data by [CoinGecko API](https://www.coingecko.com/en/api)
 
+Built from scratch for CoinGecko × Superteam's Long Tail hackathon, December 2026.
+
+![The home page: fwdSOL leaving and returning through the pool's withdraw authority, replayed from chain data](docs/screenshots/home.png)
+
 ## What it shows
 
 - **Reported against verifiable.** For each company, what it reported (its latest filing and CoinGecko's public treasury entry) next to what sits at Solana accounts it published or branded: stake on its validators under its own withdraw authority, its liquid staking token's pool, and attributable Kamino loans. An upper bound adds accounts linked by inference and says so.
@@ -12,6 +16,18 @@ Live: **https://getstocktake.vercel.app** · Demo (2:47): https://youtu.be/FRRuA
 - **Corrections.** Where CoinGecko's treasury figure, the latest filing and the chain disagree. CoinGecko lists 21.0% more SOL for SOL Strategies than its latest filing.
 
 Every account, event and ladder leg carries a confidence level: **published** by the company, **company-branded** (its own LST or validator), **third-party label**, or **inferred**. Stocktake describes where SOL moved ("SOL left company-branded pool fwdSOL"), never why, and never calls a move a sale.
+
+## Screenshots
+
+The home page (above) replays the real fwdSOL moves: each grain is 1,000 fwdSOL leaving or returning through the pool's withdraw authority on the dates the chain shows.
+
+![Forward Industries: reported against verifiable on chain, accounts by confidence, the moves](docs/screenshots/company.png)
+
+A company page: what was reported, what is verifiable at accounts the company published or branded, every account with its confidence level, and the moves.
+
+![The ladder: SOL that could become sellable as the SOL price falls, from lenders' triggers and Kamino liquidation prices](docs/screenshots/ladder.png)
+
+The ladder: drag the SOL price and watch collateral tip into margin call or into what a lender may sell. Assumption-based legs are marked inferred.
 
 ## How CoinGecko API is used
 
