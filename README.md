@@ -2,7 +2,7 @@
 
 **Is the treasury still there?** Public companies that hold SOL report it once a quarter. The Solana accounts behind those reports move every day. Stocktake sets the two side by side and says when SOL leaves an account a company published, before the next filing does.
 
-Live: **https://getstocktake.vercel.app** · Demo (2:47): https://youtu.be/FRRuACgjrWA · RSS: [events.rss](https://stocktake.34-159-117-35.sslip.io/v1/events.rss) · Data by [CoinGecko API](https://www.coingecko.com/en/api)
+Live: **https://getstocktake.vercel.app** · Demo (2:47): https://youtu.be/FRRuACgjrWA · RSS: [events.rss](https://stocktake.34-179-213-203.sslip.io/v1/events.rss) · Data by [CoinGecko API](https://www.coingecko.com/en/api)
 
 ## What it shows
 

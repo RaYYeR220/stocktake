@@ -24,8 +24,8 @@ Open **https://getstocktake.vercel.app/c/forward**:
 
 ## 4. Check it yourself (1 minute)
 
-- Raw API: https://stocktake.34-159-117-35.sslip.io/v1/companies, `/v1/company/forward`, `/v1/events`, `/v1/ladder?price=50`, `/v1/corrections`.
-- Alerts as RSS: https://stocktake.34-159-117-35.sslip.io/v1/events.rss
+- Raw API: https://stocktake.34-179-213-203.sslip.io/v1/companies, `/v1/company/forward`, `/v1/events`, `/v1/ladder?price=50`, `/v1/corrections`.
+- Alerts as RSS: https://stocktake.34-179-213-203.sslip.io/v1/events.rss
 - Daily snapshot commitments, as SPL Memos from the server wallet: https://solscan.io/account/4Rg27wn6cVm3EfpUZiTwfmVctp5pt4rrPe5HsK6VvySK
 - Tests: `cd api && pnpm install && pnpm test`.
 

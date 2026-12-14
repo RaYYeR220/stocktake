@@ -3,7 +3,7 @@
 // If any request fails, the existing snapshot is kept as it is.
 import { writeFile } from "node:fs/promises";
 
-const API = (process.env.NEXT_PUBLIC_API_URL || "https://stocktake.34-159-117-35.sslip.io").replace(/\/$/, "");
+const API = (process.env.NEXT_PUBLIC_API_URL || "https://stocktake.34-179-213-203.sslip.io").replace(/\/$/, "");
 const OUT = new URL("../src/snapshot/data.json", import.meta.url);
 
 async function get(path) {

@@ -2,7 +2,7 @@ import "server-only";
 import snapshot from "@/snapshot/data.json";
 import type { CompaniesResponse, CompanyDetail, CorrectionsResponse, Health, LadderResponse, StEvent } from "./types";
 
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "https://stocktake.34-159-117-35.sslip.io").replace(/\/$/, "");
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "https://stocktake.34-179-213-203.sslip.io").replace(/\/$/, "");
 
 /** Where a payload came from: the live API, or the snapshot saved at build time. */
 export interface Origin {
